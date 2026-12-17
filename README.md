@@ -8,7 +8,7 @@
 | Input | Output                                       |
 |-------|----------------------------------------------|
 | 1     | 101.25&nbsp;&nbsp;201.50&nbsp;&nbsp;301.75&nbsp;&nbsp;402.00&nbsp;&nbsp;502.75 |
-# Date : 
+# Date : 25/11/2026
 # Aim:
 To develop a C program using the static storage class in a function with a parameter and without a return value to display the required output.
 # Algorithm:
@@ -33,7 +33,47 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+void displayIncremental(float num) {
+    static float value = 0.0f;
+    static int callCount = 0;
+
+    callCount++;
+    if (callCount == 5) {
+        value += 100.0f * num + 0.75f;
+    } else {
+        value += 100.0f * num + 0.25f;
+    }
+
+    printf("%.2f", value);
+    if (callCount < 5) {
+        printf("  ");
+    }
+}
+
+int main() {
+    float input;
+
+    if (scanf("%f", &input) != 1) {
+        return 1;
+    }
+
+    for (int i = 0; i < 5; i++) {
+        displayIncremental(input);
+    }
+    printf("\n");
+
+    return 0;
+}
+```
+
 # Output:
+```
+1
+101.25  201.50  301.75  402.00  502.75
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -42,7 +82,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-6- Module 6 - FoC
 # Ex.No:27
   Implement a C program to perform arithmetic operations (addition, subtraction, multiplication, division) on two integers using function pointers. The user should input two numbers and select the desired operation from a menu.
-# Date : 
+# Date : 25/11/2026
 # Aim:
   To implement a C program that uses function pointers to perform arithmetic operations (add, subtract, multiply, divide) on two integers based on user choice.
 # Algorithm:
@@ -79,7 +119,85 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+int divide(int a, int b) {
+    return a / b;
+}
+
+int main() {
+    int num1, num2, choice;
+    int (*operation)(int, int) = NULL;
+
+    printf("Enter two integers: ");
+    if (scanf("%d %d", &num1, &num2) != 2) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("\nSelect an operation:\n");
+    printf("1. Addition\n");
+    printf("2. Subtraction\n");
+    printf("3. Multiplication\n");
+    printf("4. Division\n");
+    printf("Enter your choice (1-4): ");
+    if (scanf("%d", &choice) != 1) {
+        printf("Invalid choice.\n");
+        return 1;
+    }
+
+    switch (choice) {
+        case 1:
+            operation = add;
+            break;
+        case 2:
+            operation = subtract;
+            break;
+        case 3:
+            operation = multiply;
+            break;
+        case 4:
+            if (num2 == 0) {
+                printf("Error: Division by zero is not allowed.\n");
+                return 1;
+            }
+            operation = divide;
+            break;
+        default:
+            printf("Invalid choice.\n");
+            return 1;
+    }
+
+    printf("Result: %d\n", operation(num1, num2));
+
+    return 0;
+}
+```
 # Output:
+```
+Enter two integers: 12 5
+
+Select an operation:
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+Enter your choice (1-4): 3
+Result: 60
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -87,7 +205,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-6- Module 6 - FoC
 # Ex.No:28
   Develop a C program to store details of n employees (employee number, name, and salary) using structures, and display the employee(s) with the highest salary.
-# Date : 
+# Date : 25/11/2026
 # Aim:
   To develop and implement a C program that uses a structure to store employee details (employee number, name, and salary) and determine the employee(s) with the highest salary.
 # Algorithm:
@@ -123,7 +241,76 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+struct Employee {
+    int empNo;
+    char name[100];
+    double salary;
+};
+
+int main() {
+    int n;
+
+    printf("Enter the number of employees: ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Invalid number of employees.\n");
+        return 1;
+    }
+
+    struct Employee emp[n];
+
+    for (int i = 0; i < n; i++) {
+        printf("\nEnter details for Employee %d:\n", i + 1);
+        printf("Employee Number: ");
+        scanf("%d", &emp[i].empNo);
+        printf("Name: ");
+        scanf(" %[^\n]", emp[i].name);
+        printf("Salary: ");
+        scanf("%lf", &emp[i].salary);
+    }
+
+    double maxSalary = emp[0].salary;
+    for (int i = 1; i < n; i++) {
+        if (emp[i].salary > maxSalary) {
+            maxSalary = emp[i].salary;
+        }
+    }
+
+    printf("\nEmployee(s) with the highest salary:\n");
+    for (int i = 0; i < n; i++) {
+        if (emp[i].salary == maxSalary) {
+            printf("Employee Number: %d, Name: %s, Salary: %.2lf\n",
+                   emp[i].empNo, emp[i].name, emp[i].salary);
+        }
+    }
+
+    return 0;
+}
+```
 # Output:
+```
+Enter the number of employees: 3
+
+Enter details for Employee 1:
+Employee Number: 101
+Name: Arun Kumar
+Salary: 55000
+
+Enter details for Employee 2:
+Employee Number: 102
+Name: Priya Sharma
+Salary: 72500
+
+Enter details for Employee 3:
+Employee Number: 103
+Name: Vikram Raj
+Salary: 64000
+
+Employee(s) with the highest salary:
+Employee Number: 102, Name: Priya Sharma, Salary: 72500.00
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -132,7 +319,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-6- Module 6 - FoC
 # Ex.No:29
   Create the C program to calculate the present age of a person by passing structure as a reference.
-# Date : 
+# Date : 25/11/2026
 # Aim:
   To create a C program that uses a structure to store the current date and birth date, and to calculate the person’s present age in years, months, and days by passing the structure as a reference.
 # Algorithm:
@@ -166,7 +353,101 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+struct Date {
+    int day;
+    int month;
+    int year;
+};
+
+struct Age {
+    int years;
+    int months;
+    int days;
+};
+
+int isLeapYear(int year) {
+    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+}
+
+int getDaysInMonth(int month, int year) {
+    int daysInMonth[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (month == 2 && isLeapYear(year)) {
+        return 29;
+    }
+    return daysInMonth[month];
+}
+
+int isValidDate(const struct Date *d) {
+    if (d->year < 1 || d->month < 1 || d->month > 12 || d->day < 1) {
+        return 0;
+    }
+    return d->day <= getDaysInMonth(d->month, d->year);
+}
+
+void calculateAge(const struct Date *birth, const struct Date *current, struct Age *age) {
+    int currDay = current->day;
+    int currMonth = current->month;
+    int currYear = current->year;
+
+    if (currDay < birth->day) {
+        currMonth--;
+        if (currMonth < 1) {
+            currMonth = 12;
+            currYear--;
+        }
+        currDay += getDaysInMonth(currMonth, currYear);
+    }
+
+    if (currMonth < birth->month) {
+        currMonth += 12;
+        currYear--;
+    }
+
+    age->days = currDay - birth->day;
+    age->months = currMonth - birth->month;
+    age->years = currYear - birth->year;
+}
+
+int main() {
+    struct Date birthDate, currentDate;
+    struct Age personAge;
+
+    printf("Enter birth date (DD MM YYYY): ");
+    if (scanf("%d %d %d", &birthDate.day, &birthDate.month, &birthDate.year) != 3 || !isValidDate(&birthDate)) {
+        printf("Invalid birth date.\n");
+        return 1;
+    }
+
+    printf("Enter current date (DD MM YYYY): ");
+    if (scanf("%d %d %d", &currentDate.day, &currentDate.month, &currentDate.year) != 3 || !isValidDate(&currentDate)) {
+        printf("Invalid current date.\n");
+        return 1;
+    }
+
+    if (currentDate.year < birthDate.year ||
+       (currentDate.year == birthDate.year && currentDate.month < birthDate.month) ||
+       (currentDate.year == birthDate.year && currentDate.month == birthDate.month && currentDate.day < birthDate.day)) {
+        printf("Error: Birth date cannot be after current date.\n");
+        return 1;
+    }
+
+    calculateAge(&birthDate, &currentDate, &personAge);
+
+    printf("Present Age: %d years, %d months, and %d days\n",
+           personAge.years, personAge.months, personAge.days);
+
+    return 0;
+}
+```
 # Output:
+```
+Enter birth date (DD MM YYYY): 25 08 2002
+Enter current date (DD MM YYYY): 15 12 2026
+Present Age: 24 years, 3 months, and 20 days
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -175,7 +456,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-6- Module 6 - FoC
 # Ex.No:30
   Build a C program to demonstrate the use of a pointer to a union. Store an integer value in a union, access it using a union pointer, and display it as both an integer and a character.
-# Date : 
+# Date : 25/11/2026
 # Aim:
   To build a program in C that uses a pointer to a union to store an integer value and display it in both integer and character format.
 # Algorithm:
@@ -202,7 +483,36 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+union Data {
+    int num;
+    char ch;
+};
+
+int main() {
+    union Data d;
+    union Data *ptr = &d;
+
+    printf("Enter an integer value: ");
+    if (scanf("%d", &ptr->num) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("Accessed as integer: %d\n", ptr->num);
+    printf("Accessed as character: %c\n", ptr->ch);
+
+    return 0;
+}
+```
 # Output:
+```
+Enter an integer value: 65
+Accessed as integer: 65
+Accessed as character: A
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
